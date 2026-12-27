@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SpiningApplication.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Spining</a> &gt; <a href="index.source.html" class="el_package">com.example.Spining</a> &gt; <span class="el_source">SpiningApplication.kt</span></div><h1>SpiningApplication.kt</h1><pre class="source lang-java linenums">package com.example.Spining
+
+import org.springframework.boot.autoconfigure.SpringBootApplication
+import org.springframework.boot.runApplication
+
+<span class="fc" id="L6">@SpringBootApplication</span>
+class SpiningApplication
+
+enum class CardType {
+<span class="nc" id="L10">    MASTERCARD, VISA, MIR</span>
+}
+
+fun main() {
+<span class="nc" id="L14">    val name: String = &quot;Visa&quot;</span>
+<span class="nc" id="L15">    val summatranslation: Int = 78800 //cумма перевода за день</span>
+<span class="nc" id="L16">    val alltranslation: Int = 10000 //общая сумма период за месяц</span>
+
+<span class="nc" id="L18">    val namecad = cadname(namecad = name)</span>
+<span class="nc" id="L19">    cadsumma(name = namecad, summatr = summatranslation, alltr = alltranslation)</span>
+<span class="nc" id="L20">}</span>
+
+fun cadname(namecad: String): String {
+<span class="nc bnc" id="L23" title="All 4 branches missed.">    when (namecad) {</span>
+<span class="nc" id="L24">        &quot;Mastercad&quot; -&gt; println(&quot;Mastercad&quot;)</span>
+<span class="nc" id="L25">        &quot;Visa&quot; -&gt; println(&quot;Visa&quot;)</span>
+<span class="nc" id="L26">        &quot;Mir&quot; -&gt; println(&quot;Mir&quot;)</span>
+<span class="nc" id="L27">        else -&gt; println(&quot;карта не найдена&quot;)</span>
+    }
+<span class="nc" id="L29">    return namecad</span>
+}
+
+fun cadsumma(name: String, summatr: Int, alltr: Int): Double {
+<span class="nc bnc" id="L33" title="All 4 branches missed.">    return (if (summatr &lt; 150000 &amp;&amp; alltr &lt; 600000) {</span>
+<span class="nc bnc" id="L34" title="All 10 branches missed.">        if (name == &quot;Mastercard&quot;) {</span>
+<span class="nc bnc" id="L35" title="All 2 branches missed.">            if (summatr &gt; 750000) {</span>
+<span class="nc" id="L36">                val comission = (summatr - 75000) * 0.6 + 20</span>
+<span class="nc" id="L37">                val summatr = summatr - comission</span>
+<span class="nc" id="L38">                println(&quot;Сумма перевода с учетом коммисии: ${summatr} руб.&quot;)</span>
+            } else {
+<span class="nc" id="L40">                println(&quot;Сумма перевода с учетом коммисии: ${summatr}руб.&quot;)</span>
+            }
+        } else if (name == &quot;Visa&quot;) {
+<span class="nc bnc" id="L43" title="All 2 branches missed.">            if (summatr &gt; 75000) {</span>
+<span class="nc" id="L44">                val comission = (summatr - 75000) * 0.75 + 35</span>
+<span class="nc" id="L45">                val summatr = summatr - comission</span>
+<span class="nc" id="L46">                println(&quot;Сумма перевода с учетом коммисии: ${summatr}руб.&quot;)</span>
+            } else {
+<span class="nc" id="L48">                println(&quot;Сумма перевода с учетом коммисии: ${summatr}руб.&quot;)</span>
+            }
+        } else if (name == &quot;Mir&quot;) {
+<span class="nc" id="L51">            println(&quot;Сумма перевода с учетом коммисии: ${summatr}руб.&quot;)</span>
+
+        } else {
+<span class="nc" id="L54">            println(&quot;error&quot;)</span>
+        }
+    } else {
+<span class="nc" id="L57">        &quot;error&quot;</span>
+    }) as Double
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
